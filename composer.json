@@ -1,0 +1,18 @@
+{
+  "name": "docmanager/document-reader",
+  "description": "A web-based document management system that provides centralized access to organizational documents with search and browsing capabilities",
+  "type": "project",
+  "require": {
+    "php": ">=8.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "DocManager\\DocumentReader\\": "src/"
+    }
+  },
+  "keywords": [
+    "document",
+    "reader",
+    "management"
+  ]
+}
