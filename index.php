@@ -1,4 +1,14 @@
 <?php
+const TRUSTED_DIR = __DIR__ . "/documents";
+const DEFAULT_FILE = __DIR__ . "/documents/default.txt";
+
+function getValidFile(string $file)
+{
+    $fileAbsPath = realPath($file);
+    return ($fileAbsPath && str_starts_with($fileAbsPath, TRUSTED_DIR)
+        ? $fileAbsPath : DEFAULT_FILE);
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     echo '<h1>Document Reader Service</h1>';
     echo '<p>Read documents from the system.</p>';
@@ -17,11 +27,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['filename']) && !empty($_POST['filename'])) {
         $filename = $_POST['filename'];
-        $documentPath = __DIR__ . '/documents/' . $filename;
+        $validPath = getValidFile($filename);
         
         try {
-            if (file_exists($documentPath)) {
-                $content = file_get_contents($documentPath);
+            if ($validPath !== DEFAULT_FILE) {
+                $content = file_get_contents($validPath);
                 echo '<h2>Document: ' . htmlspecialchars($filename, ENT_QUOTES, 'UTF-8') . '</h2>';
                 echo '<pre>' . htmlspecialchars($content, ENT_QUOTES, 'UTF-8') . '</pre>';
             } else {
